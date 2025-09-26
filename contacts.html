@@ -10,10 +10,12 @@
  <meta property="og:title" content="Контакты - Название вашего сайта">
  <meta property="og:description" content="Наши контактные данные и как с нами связаться">
  <meta property="og:image" content="https://example.com/link-to-image.jpg">
+ <link rel="stylesheet" href="styles.css">
+ <script src="main.js" defer></script>
 </head>
 <body>
  <header>
- <a href="/"><img src="1323c4b7812112a2c274c72f2ccddbb5.jpg" alt="Логотип сайта"></a>
+ <a href="/"><img src="1323c4b7812112a2c274c72f2ccddbb5.jpg" alt="Логотип сайта" style="width: 10%;"></a>
  <!-- Главное меню навигации -->
  <nav>
  <ul>
@@ -30,22 +32,61 @@
  <span>Контакты</span>
  </nav>
  <h1>Контакты</h1>
+ <p>Свяжитесь с нами для получения дополнительной информации или консультации.</p>
+ <button id="openDialog" type="button">Связаться с нами</button>
  <section>
  <h2>Адрес</h2>
- <p>Наш адрес: ул. Примерная, д. 1, г. Москва</p>
+ <p>Наш офис находится по адресу: ул. Примерная, д. 1, г. Москва, 123456. Мы всегда рады посетителям!</p>
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.5!2d37.6173!3d55.7558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a50b315a5b5%3A0x6bfb6d3e8c6c5c6!2z0JzQvtGB0LrQstCw!5e0!3m2!1sen!2sru!4v1633020000000!5m2!1sen!2sru" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
  </section>
  <section>
  <h2>Телефон</h2>
- <p>Телефон: +7 (123) 456-78-90</p>
+ <p>Звоните нам по номеру: +7 (123) 456-78-90. Мы работаем с понедельника по пятницу с 9:00 до 18:00.</p>
  </section>
  <section>
  <h2>Email</h2>
- <p>Email: info@example.com</p>
+ <p>Напишите нам на email: info@example.com. Мы ответим в течение 24 часов.</p>
  </section>
  </main>
  <footer>
  <p>&copy; 2023 Название вашего сайта. Все права защищены.</p>
  <p>Телефон: +7 (123) 456-78-90</p>
  </footer>
+
+ <!-- Модалка с формой -->
+ <dialog id="contactDialog" aria-labelledby="dialogTitle">
+   <h2 id="dialogTitle">Обратная связь</h2>
+   <form id="contactForm" method="dialog" novalidate>
+     <label for="name">Имя</label>
+     <input id="name" name="name" type="text" required minlength="2" autocomplete="given-name">
+
+     <label for="email">E-mail</label>
+     <input id="email" name="email" type="email" required autocomplete="email">
+
+     <label for="phone">Телефон</label>
+     <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+            aria-describedby="phoneHelp" placeholder="+7 (___) ___-__-__"
+            required pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$">
+     <small id="phoneHelp">Формат: +7 (900) 000-00-00</small>
+
+     <label for="date">Дата</label>
+     <input id="date" name="date" type="date">
+
+     <label for="topic">Тема</label>
+     <select id="topic" name="topic" required>
+       <option value="">Выберите тему</option>
+       <option>Вопрос</option>
+       <option>Заказ</option>
+     </select>
+
+     <label for="message">Сообщение</label>
+     <textarea id="message" name="message" rows="4" required></textarea>
+
+     <div class="form-actions">
+       <button type="button" id="closeDialog">Закрыть</button>
+       <button type="submit">Отправить</button>
+     </div>
+   </form>
+ </dialog>
 </body>
 </html>
